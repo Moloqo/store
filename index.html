@@ -334,7 +334,11 @@
         .btn-tiktok:hover { box-shadow: 0 4px 18px rgba(255, 0, 80, 0.3); border-color: #ff0050 !important; }
         .btn-ig:hover { box-shadow: 0 4px 18px rgba(225, 29, 72, 0.35); border-color: #e11d48 !important; }
     </style>
-</head>
+<style id="fps60-opt">
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.fps60-paused,.fps60-paused *{animation-play-state:paused!important}
+img{content-visibility:auto}
+</style></head>
 <body class="antialiased selection:bg-red-800 selection:text-white flex flex-col min-h-screen pb-24 md:pb-0">
 
     <!-- BACKGROUND LAYERS (GRID + EMBERS CANVAS + ORBS) -->
@@ -898,7 +902,7 @@
 
                         <!-- Kotak Preview Avatar Roblox -->
                         <div id="roblox-avatar-preview" class="hidden mt-2 p-2 rounded-xl bg-black/80 border border-emerald-500/40 items-center gap-2.5">
-                            <img id="roblox-avatar-img" src="" alt="Avatar" class="w-9 h-9 rounded-full border border-emerald-400 bg-zinc-900 object-cover shrink-0">
+                            <img decoding="async" loading="lazy" id="roblox-avatar-img" src="" alt="Avatar" class="w-9 h-9 rounded-full border border-emerald-400 bg-zinc-900 object-cover shrink-0">
                             <div class="min-w-0 flex-grow">
                                 <p id="roblox-display-name" class="text-xs font-bold text-white truncate">-</p>
                                 <p id="roblox-user-handle" class="text-[10px] text-emerald-400 font-semibold truncate">@username</p>
@@ -986,7 +990,7 @@
 
                     <!-- QRIS Image -->
                     <div class="rounded-2xl overflow-hidden border border-white/15 bg-white p-2.5">
-                        <img id="qris-image-el" src="assets/qris.jpg" alt="QRIS TERA STORE" class="w-full rounded-xl">
+                        <img decoding="async" loading="lazy" id="qris-image-el" src="assets/qris.jpg" alt="QRIS TERA STORE" class="w-full rounded-xl">
                     </div>
 
                     <!-- Tombol Download QRIS -->
@@ -1323,7 +1327,7 @@
             const oldPriceEl = document.getElementById('qv-old-price');
 
             imgBox.innerHTML = item.image
-                ? `<img src="${item.image}" class="w-full h-full object-cover" onerror="this.outerHTML='🎁'">`
+                ? `<img decoding="async" loading="lazy" src="${item.image}" class="w-full h-full object-cover" onerror="this.outerHTML='🎁'">`
                 : `<span>${item.emoji || '🎁'}</span>`;
 
             gameBadge.innerText = gameMeta[game]?.name || game.toUpperCase();
@@ -1676,7 +1680,7 @@
 
                     let imgSrc = (c.image && c.image !== "") ? c.image : '';
                     let mediaHtml = imgSrc
-                        ? `<img src="${imgSrc}" class="w-12 h-12 object-cover rounded-xl border border-white/10 shrink-0" onerror="this.outerHTML='<div class=\\'w-12 h-12 rounded-xl border border-white/10 bg-zinc-900 flex items-center justify-center text-lg shrink-0\\'>🎁</div>'">`
+                        ? `<img decoding="async" loading="lazy" src="${imgSrc}" class="w-12 h-12 object-cover rounded-xl border border-white/10 shrink-0" onerror="this.outerHTML='<div class=\\'w-12 h-12 rounded-xl border border-white/10 bg-zinc-900 flex items-center justify-center text-lg shrink-0\\'>🎁</div>'">`
                         : `<div class="w-12 h-12 rounded-xl border border-white/10 bg-zinc-900 flex items-center justify-center text-lg shrink-0">🎁</div>`;
 
                     const fsBadge = c.isFlashSale ? `<span class="text-[9px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.2 rounded font-bold ml-1">⚡ FLASH</span>` : '';
@@ -2583,7 +2587,7 @@
     container.innerHTML = bannersList.map(b => `
         <div class="min-w-full snap-start shrink-0">
             <div class="glass rounded-2xl sm:rounded-3xl p-1.5 sm:p-2.5 border border-red-500/35 relative overflow-hidden shadow-[0_0_40px_rgba(153,27,27,0.25)] aspect-[21/9] sm:aspect-[24/9] flex items-center">
-                <img src="${b.image}" alt="${b.title || 'Banner Tera Store'}" class="absolute inset-0 w-full h-full object-cover rounded-xl sm:rounded-2xl" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-950 text-zinc-500 text-xs\\'>Gagal Memuat Gambar Banner</div>'">
+                <img decoding="async" loading="lazy" src="${b.image}" alt="${b.title || 'Banner Tera Store'}" class="absolute inset-0 w-full h-full object-cover rounded-xl sm:rounded-2xl" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-950 text-zinc-500 text-xs\\'>Gagal Memuat Gambar Banner</div>'">
             </div>
         </div>
     `).join('');
@@ -2838,7 +2842,7 @@
                     : 0;
 
                 const mediaHtml = (item.image && item.image !== "")
-                    ? `<img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-900 text-3xl\\'>⚡</div>'">`
+                    ? `<img decoding="async" src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-900 text-3xl\\'>⚡</div>'">`
                     : `<div class="w-full h-full flex items-center justify-center bg-zinc-900 text-3xl">⚡</div>`;
 
                 return `
@@ -3154,7 +3158,7 @@
 
             let mediaHtml = '';
             if (item.image && item.image !== "") {
-                mediaHtml = `<img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-900 text-3xl\\'>🎁</div>'">`;
+                mediaHtml = `<img decoding="async" src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-zinc-900 text-3xl\\'>🎁</div>'">`;
             } else {
                 mediaHtml = `<div class="w-full h-full flex items-center justify-center bg-zinc-900 group-hover:scale-105 transition-transform duration-500 text-3xl">${item.emoji || '🎁'}</div>`;
             }
@@ -3217,5 +3221,14 @@
             fetchStoreDataFromSheets(); 
         });
     </script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"34034428b08d4fcb9ba64d9725116b25","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script id="fps60-opt-js">
+(function(){
+  // Pause CSS animations in off-screen sections so they cost no frames.
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('fps60-paused',!e.isIntersecting);});},{rootMargin:'100px'});
+  document.querySelectorAll('section,footer,header,[class*="anim"],[class*="marquee"],[class*="slider"],[class*="carousel"]').forEach(function(el){io.observe(el);});
+  // Pause everything when tab hidden.
+  document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('fps60-paused',document.hidden);});
+})();
+</script></body>
 </html>
